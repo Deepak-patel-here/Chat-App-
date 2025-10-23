@@ -3,7 +3,7 @@ package com.midnightcoder.myapplication.data.remote.repoImp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.PhoneAuthCredential
 import com.google.firebase.auth.PhoneAuthOptions
-import com.midnightcoder.myapplication.domain.AuthRepository
+import com.midnightcoder.myapplication.domain.repository.AuthRepository
 import android.app.Activity
 import android.util.Log
 import com.google.firebase.FirebaseException
