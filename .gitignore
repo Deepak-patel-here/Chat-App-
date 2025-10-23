@@ -13,3 +13,6 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+#------------------firebase config-----------------------#
+google-services.json
