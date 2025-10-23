@@ -13,14 +13,19 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.midnightcoder.myapplication.presentation.viewmodels.AuthViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PhoneNumberScreen(
-    onContinueClick: (String) -> Unit = {}
+    onContinueClick: (String) -> Unit = {},
+    authViewModel: AuthViewModel= hiltViewModel<AuthViewModel>()
 ) {
-    var phoneNumber by remember { mutableStateOf("") }
+    val state = authViewModel.state.value
     val context= LocalContext.current
+
+
 
     Box(
         modifier = Modifier
@@ -42,10 +47,10 @@ fun PhoneNumberScreen(
             Spacer(Modifier.height(24.dp))
 
             OutlinedTextField(
-                value = phoneNumber,
+                value = state.phoneNumber,
                 onValueChange = {
                     if (it.length <= 10 && it.all { char -> char.isDigit() }) {
-                        phoneNumber = it
+                        authViewModel.updatePhoneNumber(it)
                     }
                 },
                 label = { Text("Phone Number") },
@@ -60,7 +65,7 @@ fun PhoneNumberScreen(
 
             Button(
                 onClick = {
-                    if (phoneNumber.length == 10) onContinueClick(phoneNumber)
+                    if (state.phoneNumber.length == 10) onContinueClick(state.phoneNumber)
                     else Toast.makeText(context, "please enter valid number", Toast.LENGTH_SHORT).show()
                 },
                 modifier = Modifier

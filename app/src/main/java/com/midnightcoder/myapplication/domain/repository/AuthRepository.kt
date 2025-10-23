@@ -5,9 +5,24 @@ import com.google.firebase.auth.PhoneAuthCredential
 
 interface AuthRepository {
 
-    fun sendOtp(phoneNumber: String, activity: Activity, onVerificationCompleted: (Boolean, String) -> Unit, onVerificationFailed: (Exception) -> Unit)
+    fun sendOtp(
+        phoneNumber: String,
+        activity: Activity,
+        onCodeSent: (String) -> Unit,
+        onVerificationCompleted: (Boolean, String) -> Unit,
+        onVerificationFailed: (Exception) -> Unit
+    )
 
-    fun verifyOtp(otp: String, verificationId:String?,onVerificationCompleted: (Boolean,String) -> Unit, onVerificationFailed: (Exception) -> Unit)
+    fun verifyOtp(
+        otp: String,
+        verificationId: String?,
+        onVerificationCompleted: (Boolean, String) -> Unit,
+        onVerificationFailed: (Exception) -> Unit
+    )
 
-    fun signInWithPhoneAuthCredential(credential: PhoneAuthCredential)
+    fun signInWithPhoneAuthCredential(
+        credential: PhoneAuthCredential,
+        onVerificationCompleted: (Boolean, String) -> Unit,
+        onVerificationFailed: (Exception) -> Unit
+    )
 }

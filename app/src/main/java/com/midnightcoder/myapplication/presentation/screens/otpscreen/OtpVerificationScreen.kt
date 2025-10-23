@@ -19,20 +19,35 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.navigation.NavController
+import com.midnightcoder.myapplication.navigation.Routes
+import com.midnightcoder.myapplication.presentation.viewmodels.AuthViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OtpVerificationScreen(
+    navController: NavController,
     phoneNumber: String = "+91 XXXXXXXX90",
     onVerifyClick: (String) -> Unit = {},
-    onBackClick: () -> Unit = {}
+    onBackClick: () -> Unit = {},
+    authViewModel: AuthViewModel= hiltViewModel<AuthViewModel>()
 ) {
     var otpValues by remember { mutableStateOf(List(6) { "" }) }
+    val state = authViewModel.state.value
     val focusRequesters = List(6) { FocusRequester() }
     val coroutineScope = rememberCoroutineScope()
     val keyboard= LocalSoftwareKeyboardController.current
+
+    LaunchedEffect(state.isVerified) {
+        if (state.isVerified) {
+            navController.navigate(Routes.HomeScreen){
+                popUpTo(Routes.OtpVerificationScreen){inclusive=true}
+            }
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -127,7 +142,10 @@ fun OtpVerificationScreen(
                 Spacer(Modifier.height(32.dp))
 
                 Button(
-                    onClick = { onVerifyClick(otpValues.joinToString("")) },
+                    onClick = {
+                        state.copy(otp = otpValues.joinToString(""))
+                        onVerifyClick(state.otp)
+                              },
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(55.dp),
@@ -146,8 +164,4 @@ fun OtpVerificationScreen(
     }
 }
 
-@Preview(showBackground = true)
-@Composable
-fun OtpVerificationScreenPreview() {
-    OtpVerificationScreen()
-}
+
